@@ -6,6 +6,9 @@ const int IN1 = 4;  const int IN2 = 7;
 const int IN3 = 8;  const int IN4 = 9;
 const int ENB = 6;   // PWM vitesse côté droit
 
+const unsigned long WATCHDOG_MS = 5000;
+bool enMouvement = false;
+unsigned long derniereCommande = 0;
 const int VITESSE_DEFAUT = 150;
 
 void gaucheAvant() {
@@ -45,6 +48,7 @@ void stop() {
   
   // analogWrite(ENA, 0);
   // analogWrite(ENB, 0);
+  enMouvement = false;
 }
 
 void avancer() {
@@ -87,6 +91,8 @@ void traiter(String ligne){
     default:Serial.println("Commande inconnue"); return;
   }
   reglerVitesse(vitesse, vitesse);
+  enMouvement = true;
+  derniereCommande = millis();    // l'heure de la commande
 }
 
 
@@ -116,6 +122,11 @@ void loop() {
     //   esp.println("PONG");
     // }
     traiter(ligne);
+  }
+
+  if(enMouvement && millis()  - derniereCommande > WATCHDOG_MS){
+    stop();
+    Serial.println("Watchdog : Dû à une absence de commande la voiture s'est arreté, STOP");
   }
 
 }
