@@ -1,0 +1,102 @@
+#include <SoftwareSerial.h>
+SoftwareSerial esp(2, 3); // (RX, TX)
+
+const int ENA = 5;   // PWM vitesse côté gauche
+const int IN1 = 4;  const int IN2 = 7;
+const int IN3 = 8;  const int IN4 = 9;
+const int ENB = 6;   // PWM vitesse côté droit
+
+const int VITESSE_DEFAUT = 150;
+int vitesseGauche = 180;
+int vitesseDroite = 180;
+
+void gaucheAvant() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+}
+
+void gaucheArriere() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+}
+
+// P2-06 — Les 2 roues droites tournent vers l'avant.
+void droiteAvant() {
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+// P2-07 — Les 2 roues droites tournent vers l'arrière.
+void droiteArriere() {
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// Applique une vitesse (0 à 255) à chaque côté.
+void reglerVitesse(int gauche, int droite) {
+  // Test P2-08 : essaie 100, 180, 255 et écoute la différence.
+  analogWrite(ENA, gauche);
+  analogWrite(ENB, droite);
+}
+
+void stop() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+  
+  // analogWrite(ENA, 0);
+  // analogWrite(ENB, 0);
+}
+
+void avancer() {
+  gaucheAvant();
+  droiteAvant();
+}
+
+void reculer() {
+  gaucheArriere();
+  droiteArriere();
+}
+
+void tournerGauche() {
+  gaucheAvant();
+  droiteArriere();
+}
+
+void tournerDroite() {
+  gaucheArriere();
+  droiteAvant();
+}
+
+
+
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);   // moniteur USB
+  esp.begin(9600);      // liaison carte caméra
+  esp.setTimeout(50);
+  
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  if(esp.available()){                            // un caravtère sur D2
+    String ligne = esp.readStringUntil('\n');     // jusqu'au retour à la ligne
+    ligne.trim();                                 // enlève \n et espaces
+    Serial.print("Recu de l'ESP32 : " );
+    Serial.println(ligne);  
+    if(ligne == "PING"){
+      esp.println("PONG");
+    }
+  }
+
+}
