@@ -69,7 +69,17 @@ void tournerDroite() {
   droiteAvant();
 }
 
-
+void traiter(String ligne){
+  if(ligne.length() == 0) return;
+  char lettre = toupper(ligne.charAt(0));
+  int vitesse = VITESSE_DEFAUT;
+  if(ligne.length() > 1){
+    vitesse = ligne.substring(1).toInt();   // "150" -> 150
+    vitesse = constrain(vitesse, 0, 255);   // jamais hors de 0..255
+  }
+  Serial.print("Lettre : ");      Serial.print(lettre);
+  Serial.print(", vitesse : ");   Serial.println(vitesse);
+}
 
 
 void setup() {
@@ -92,11 +102,12 @@ void loop() {
   if(esp.available()){                            // un caravtère sur D2
     String ligne = esp.readStringUntil('\n');     // jusqu'au retour à la ligne
     ligne.trim();                                 // enlève \n et espaces
-    Serial.print("Recu de l'ESP32 : " );
-    Serial.println(ligne);  
-    if(ligne == "PING"){
-      esp.println("PONG");
-    }
+    // Serial.print("Recu de l'ESP32 : " );
+    // Serial.println(ligne);  
+    // if(ligne == "PING"){
+    //   esp.println("PONG");
+    // }
+    traiter(ligne);
   }
 
 }
