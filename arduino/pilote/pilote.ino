@@ -7,8 +7,6 @@ const int IN3 = 8;  const int IN4 = 9;
 const int ENB = 6;   // PWM vitesse côté droit
 
 const int VITESSE_DEFAUT = 150;
-int vitesseGauche = 180;
-int vitesseDroite = 180;
 
 void gaucheAvant() {
   digitalWrite(IN1, LOW);
@@ -79,6 +77,16 @@ void traiter(String ligne){
   }
   Serial.print("Lettre : ");      Serial.print(lettre);
   Serial.print(", vitesse : ");   Serial.println(vitesse);
+
+  switch (lettre) {
+    case 'Z': avancer(); break;
+    case 'S': reculer(); break;
+    case 'Q': tournerGauche(); break;
+    case 'D': tournerDroite(); break;
+    case 'C': stop(); break;
+    default:Serial.println("Commande inconnue"); return;
+  }
+  reglerVitesse(vitesse, vitesse);
 }
 
 
