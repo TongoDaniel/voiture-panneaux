@@ -126,7 +126,7 @@ void loop() {
 
   if(enMouvement && millis()  - derniereCommande > WATCHDOG_MS){
     stop();
-    Serial.println("Watchdog : Dû à une absence de commande la voiture s'est arreté, STOP");
+    Serial.println("Watchdog : Dû à une absence de commande la voiture s'est arretée, STOP");
   }
 
 }
