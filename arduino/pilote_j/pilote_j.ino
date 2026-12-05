@@ -131,9 +131,9 @@ void loop() {
     ligne.trim();                                 // enlève \n et espaces
     // Serial.print("Recu de l'ESP32 : " );
     // Serial.println(ligne);  
-    // if(ligne == "PING"){
-    //   esp.println("PONG");
-    // }
+    if(ligne == "PING"){
+       esp.println("PONG");
+    }
     traiter(ligne);
   }
 

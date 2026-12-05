@@ -102,6 +102,6 @@ La voiture J utilise une **GOOUUU ESP32-S3-CAM** à la place de la WROVER CAM. `
 | D3 (TX, SoftwareSerial) | GPIO 21 (RX de Serial2) | **Par le diviseur 1 kΩ / 2 kΩ** |
 | GND | GND | Masse commune obligatoire |
 
-Réglages de l'IDE : carte « ESP32S3 Dev Module », PSRAM « OPI PSRAM », Flash Size « 16MB », Partition Scheme « Huge APP ». Brancher le câble sur le port USB-C marqué **COM** (sinon, mettre « USB CDC On Boot » sur Enabled). Pour la caméra (P5) : `#define CAMERA_MODEL_ESP32S3_EYE`.
+Réglages de l'IDE : carte « ESP32S3 Dev Module », PSRAM « OPI PSRAM », Flash Size « 16MB », Partition Scheme « Huge APP ». Brancher le câble sur le port USB-C marqué **TTL** (sinon, mettre « USB CDC On Boot » sur Enabled). Pour la caméra (P5) : `#define CAMERA_MODEL_ESP32S3_EYE`.
 
 GPIO à ne pas utiliser sur la S3-CAM : 4 à 13, 15 à 18 (caméra), 35 à 37 (PSRAM), 19 et 20 (USB), 43 et 44 (port COM), 0, 3, 45, 46 (démarrage). Libres et sûres : **14, 21, 38 à 42, 47**.
