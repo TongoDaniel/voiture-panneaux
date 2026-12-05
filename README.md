@@ -91,3 +91,17 @@ Alimentation de la carte caméra : sortie du buck 5,0 V sur la broche **5V**, GN
 - 1 et 3 : port USB (moniteur série).
 - 0, 2, 12, 15 : broches de démarrage, à éviter ou à laisser libres au boot.
 - Libres et sûres : **13, 14, 32, 33**.
+
+### Voiture J : GOOUUU ESP32-S3-CAM
+
+La voiture J utilise une **GOOUUU ESP32-S3-CAM** à la place de la WROVER CAM. `esp32/voiture/voiture.ino` détecte la carte choisie dans l'IDE et prend tout seul le bon nom de réseau, le bon canal et les bonnes broches. Côté Uno, la voiture J utilise `arduino/pilote_j/pilote_j.ino` (ses sens de rotation validés en P2).
+
+| Arduino Uno | ESP32-S3-CAM | Remarque |
+| --- | --- | --- |
+| D2 (RX, SoftwareSerial) | GPIO 14 (TX de Serial2) | 3,3 V suffit pour l'Uno |
+| D3 (TX, SoftwareSerial) | GPIO 21 (RX de Serial2) | **Par le diviseur 1 kΩ / 2 kΩ** |
+| GND | GND | Masse commune obligatoire |
+
+Réglages de l'IDE : carte « ESP32S3 Dev Module », PSRAM « OPI PSRAM », Flash Size « 16MB », Partition Scheme « Huge APP ». Brancher le câble sur le port USB-C marqué **COM** (sinon, mettre « USB CDC On Boot » sur Enabled). Pour la caméra (P5) : `#define CAMERA_MODEL_ESP32S3_EYE`.
+
+GPIO à ne pas utiliser sur la S3-CAM : 4 à 13, 15 à 18 (caméra), 35 à 37 (PSRAM), 19 et 20 (USB), 43 et 44 (port COM), 0, 3, 45, 46 (démarrage). Libres et sûres : **14, 21, 38 à 42, 47**.
